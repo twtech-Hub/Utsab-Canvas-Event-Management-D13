@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utsab Canvas | Premium Event Management Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"DM Serif Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        heritage: {
+                            gold: '#C5A059',
+                            maroon: '#4A0E0E',
+                            cream: '#FFF9F0',
+                            charcoal: '#1A1A1A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .vertical-text { writing-mode: vertical-rl; text-orientation: mixed; }
+        .side-nav-active { border-right: 4px solid #C5A059; padding-right: 15px; color: #C5A059; }
+        .custom-cursor { width: 20px; height: 20px; border: 1px solid #C5A059; transition: all 0.1s; }
+    </style>
+</head>
+<body class="bg-heritage-cream text-heritage-charcoal font-sans selection:bg-heritage-gold selection:text-white">
+
+    <nav class="fixed left-0 top-0 h-screen w-20 md:w-24 border-r border-heritage-gold/20 flex flex-col justify-between items-center py-10 z-50 bg-heritage-cream">
+        <a href="index.html" class="text-2xl font-serif text-heritage-maroon rotate-180 vertical-text tracking-tighter">UTSAB <span class="text-heritage-gold">CANVAS</span></a>
+        
+        <div class="flex flex-col gap-8 items-center">
+            <button id="menuTrigger" class="group flex flex-col gap-2 p-4">
+                <span class="w-8 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+                <span class="w-5 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+                <span class="w-8 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+            </button>
+            <p class="vertical-text uppercase tracking-widest text-[10px] font-bold text-gray-400">Navigation</p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <a href="#" class="text-heritage-maroon hover:text-heritage-gold transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="text-heritage-maroon hover:text-heritage-gold transition"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </nav>
+
+    <div id="fullMenu" class="fixed inset-0 bg-heritage-maroon z-[60] transform translate-x-full transition-transform duration-700 ease-in-out flex">
+        <div class="w-24 border-r border-white/10 hidden md:block"></div>
+        <div class="flex-1 flex flex-col justify-center px-12 md:px-24 relative">
+            <button id="closeMenu" class="absolute top-10 right-10 text-white text-4xl">&times;</button>
+            <ul class="space-y-6">
+                <li><a href="index.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">The Entrance</a></li>
+                <li><a href="weddings.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Weddings</a></li>
+                <li><a href="corporate.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Corporate</a></li>
+                <li><a href="services.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">The Craft</a></li>
+                <li><a href="pricing.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Investment</a></li>
+                <li><a href="gallery.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Gallery</a></li>
+                <li><a href="about.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">About Us</a></li>
+                <li><a href="contact.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="ml-20 md:ml-24">
+        
+        <section class="min-h-screen flex flex-col justify-center px-6 md:px-20 relative overflow-hidden">
+            <div class="grid md:grid-cols-2 items-center gap-12">
+                <div class="z-10">
+                    <span class="text-heritage-gold font-bold tracking-[0.3em] uppercase text-sm block mb-4">Event Artistry in Bangladesh</span>
+                    <h1 class="text-6xl md:text-[100px] font-serif leading-none mb-8">Crafting <br> <span class="italic text-heritage-maroon">Unforgettable</span> <br> Moments.</h1>
+                    <div class="flex items-center gap-6">
+                        <a href="contact.html" class="bg-heritage-maroon text-white px-10 py-5 rounded-full hover:bg-heritage-gold transition-all duration-500 shadow-xl">Start Your Story</a>
+                        <p class="text-sm max-w-[200px] text-gray-500 italic">Trusted by 500+ families and 50+ corporate giants in Dhaka.</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="w-full h-[500px] md:h-[700px] bg-gray-200 rounded-t-full overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1000" class="w-full h-full object-cover transition-transform duration-1000 hover:scale-110" alt="Event">
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 bg-white p-8 shadow-2xl rounded-lg hidden md:block">
+                        <p class="text-3xl font-serif text-heritage-maroon">15+</p>
+                        <p class="text-xs uppercase font-bold text-gray-400">Years of Luxury</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-heritage-maroon text-white">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-4xl font-serif mb-4">Tell us, what is the occasion?</h2>
+                <p class="text-gray-300">Switch the mood to see how we tailor our expertise to your specific needs.</p>
+            </div>
+            <div class="flex justify-center gap-4 md:gap-12 mb-20" id="moodToggle">
+                <button data-mood="wedding" class="mood-btn border-b-2 border-heritage-gold px-8 py-4 font-serif text-2xl opacity-100">Weddings</button>
+                <button data-mood="corporate" class="mood-btn border-b-2 border-transparent px-8 py-4 font-serif text-2xl opacity-50">Corporate</button>
+            </div>
+            <div id="moodContent" class="grid md:grid-cols-3 gap-8">
+                </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 grid md:grid-cols-2 gap-20 items-center">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-4">
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=500" class="rounded-2xl" alt="Crowd">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=500" class="rounded-2xl" alt="Catering">
+                </div>
+                <div class="pt-12 space-y-4">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=500" class="rounded-2xl" alt="Stage">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=500" class="rounded-2xl" alt="Decor">
+                </div>
+            </div>
+            <div>
+                <h2 class="text-4xl md:text-5xl font-serif mb-8 leading-tight">We speak the language of <span class="text-heritage-gold underline decoration-maroon/20">Bengali Hospitality</span>.</h2>
+                <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                    Planning an event in Bangladesh isn't just about decor; it's about logistics, traffic management, and the perfect Kacchi. We bridge the gap between global standards and local soul.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-full bg-heritage-gold/10 flex items-center justify-center text-heritage-gold"><i class="fa-solid fa-map-pin"></i></div>
+                        <div>
+                            <h4 class="font-bold">Venue Expert</h4>
+                            <p class="text-sm text-gray-500">From Senakunja to Radisson—we know every inch of Dhaka's venues.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-full bg-heritage-gold/10 flex items-center justify-center text-heritage-gold"><i class="fa-solid fa-truck-fast"></i></div>
+                        <div>
+                            <h4 class="font-bold">Logistic Mastery</h4>
+                            <p class="text-sm text-gray-500">Managing supply chains in Bangladesh's notorious traffic is our superpower.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-heritage-charcoal text-white text-center">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6">
+                <div>
+                    <span class="text-5xl font-serif text-heritage-gold counter" data-target="1200">0</span>
+                    <p class="uppercase text-[10px] tracking-widest mt-2">Weddings Managed</p>
+                </div>
+                <div>
+                    <span class="text-5xl font-serif text-heritage-gold counter" data-target="85">0</span>
+                    <p class="uppercase text-[10px] tracking-widest mt-2">Corporate Clients</p>
+                </div>
+                <div>
+                    <span class="text-5xl font-serif text-heritage-gold counter" data-target="45000">0</span>
+                    <p class="uppercase text-[10px] tracking-widest mt-2">Kacchi Servings</p>
+                </div>
+                <div>
+                    <span class="text-5xl font-serif text-heritage-gold counter" data-target="100">0</span><span class="text-5xl font-serif text-heritage-gold">%</span>
+                    <p class="uppercase text-[10px] tracking-widest mt-2">Happiness Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-white">
+            <div class="flex justify-between items-end mb-16">
+                <h2 class="text-4xl font-serif">Selected Works</h2>
+                <a href="gallery.html" class="text-heritage-gold font-bold border-b border-heritage-gold pb-2">View Full Gallery &rarr;</a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-2">
+                <div class="relative group overflow-hidden h-80">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-heritage-maroon/80 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-center items-center text-white">
+                        <p class="font-serif text-xl">The Zamindar Wedding</p>
+                        <span class="text-xs uppercase tracking-tighter">Dhaka Regency</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden h-80">
+                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=600" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-heritage-maroon/80 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-center items-center text-white">
+                        <p class="font-serif text-xl">Tech Summit 2026</p>
+                        <span class="text-xs uppercase tracking-tighter">BICC</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden h-80">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=600" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-heritage-maroon/80 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-center items-center text-white">
+                        <p class="font-serif text-xl">Outdoor Gala</p>
+                        <span class="text-xs uppercase tracking-tighter">Purbachal</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 border-t border-gray-100">
+            <h2 class="text-center text-3xl font-serif mb-16 italic">What we bring to the table...</h2>
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="accordion-btn w-full flex justify-between items-center text-left py-4 text-2xl font-serif hover:text-heritage-gold transition">
+                        <span>The Grand Decor & Floral Art</span>
+                        <i class="fa-solid fa-plus text-sm"></i>
+                    </button>
+                    <div class="accordion-content hidden text-gray-500 leading-relaxed py-4">
+                        We don't just put up curtains. We create architectures of light and flowers, using imported blooms and local heritage motifs to tell your family's story through the venue's skin.
+                    </div>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="accordion-btn w-full flex justify-between items-center text-left py-4 text-2xl font-serif hover:text-heritage-gold transition">
+                        <span>Culinary Management</span>
+                        <i class="fa-solid fa-plus text-sm"></i>
+                    </button>
+                    <div class="accordion-content hidden text-gray-500 leading-relaxed py-4">
+                        Our food supervisors coordinate with the best chefs in Bangladesh to ensure the Kacchi is aromatic and the Borhani is perfectly spiced, served under strict hygiene protocols.
+                    </div>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="accordion-btn w-full flex justify-between items-center text-left py-4 text-2xl font-serif hover:text-heritage-gold transition">
+                        <span>Logistics & Protocol</span>
+                        <i class="fa-solid fa-plus text-sm"></i>
+                    </button>
+                    <div class="accordion-content hidden text-gray-500 leading-relaxed py-4">
+                        Guest management, parking logistics in Dhaka's congested zones, and VVIP security for corporate summits—we handle the chaos so you don't have to.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-heritage-gold/10">
+            <div class="bg-white p-8 md:p-16 rounded-[40px] shadow-sm max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-serif">Plan Your Investment</h2>
+                    <p class="text-gray-500">A quick estimate for your event management fee in Bangladesh.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block mb-2 font-bold text-xs uppercase">Approximate Guests</label>
+                            <input type="range" id="guestRange" min="100" max="2000" step="50" value="500" class="w-full accent-heritage-maroon">
+                            <span id="guestDisplay" class="text-heritage-maroon font-bold">500 Guests</span>
+                        </div>
+                        <div>
+                            <label class="block mb-2 font-bold text-xs uppercase">Complexity Level</label>
+                            <select id="complexLevel" class="w-full border-b-2 border-heritage-gold p-4 focus:outline-none bg-transparent">
+                                <option value="1">Standard (Single Day)</option>
+                                <option value="1.8">Grand (Multi-day Tradition)</option>
+                                <option value="2.5">Elite (Luxury/VVIP)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="bg-heritage-maroon text-white p-10 rounded-3xl text-center">
+                        <p class="uppercase text-[10px] tracking-[0.3em] mb-4">Starting Management Fee</p>
+                        <h3 class="text-5xl font-serif text-heritage-gold">৳ <span id="feeAmount">75,000</span></h3>
+                        <p class="text-xs mt-6 text-gray-400">*Final pricing varies after consultation.</p>
+                        <a href="pricing.html" class="mt-8 block w-full py-4 border border-heritage-gold text-heritage-gold rounded-full hover:bg-heritage-gold hover:text-white transition">Full Pricing Tiers</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 overflow-hidden">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-heritage-maroon text-white p-12 relative">
+                    <i class="fa-solid fa-quote-left text-6xl text-heritage-gold/20 absolute top-10 right-10"></i>
+                    <p class="text-2xl font-serif italic mb-8 relative z-10">"They turned our Banani backyard into a Mediterranean paradise. My family is still talking about the floral archways."</p>
+                    <p class="font-bold text-heritage-gold">— Mrs. Farhana, Mother of the Bride</p>
+                </div>
+                <div class="border-l-4 border-heritage-gold p-12 bg-white">
+                    <p class="text-xl text-gray-600 mb-8">"Flawless execution for our 10th anniversary gala at ICCB. Their coordination with 20 different vendors was military-grade."</p>
+                    <p class="font-bold">— HR Director, Grameenphone</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 border-t border-gray-100">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-4xl font-serif mb-12">Ready for a cup of tea & a plan?</h2>
+                <form id="quickContact" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6 text-left">
+                        <input type="text" placeholder="Full Name" required class="w-full border-b border-gray-300 py-4 focus:border-heritage-gold focus:outline-none bg-transparent">
+                        <input type="tel" placeholder="Phone (e.g. 017...)" required class="w-full border-b border-gray-300 py-4 focus:border-heritage-gold focus:outline-none bg-transparent">
+                    </div>
+                    <textarea placeholder="Tell us about the dream..." class="w-full border-b border-gray-300 py-4 focus:border-heritage-gold focus:outline-none bg-transparent h-32"></textarea>
+                    <button type="submit" class="bg-heritage-maroon text-white px-12 py-4 rounded-full font-bold hover:shadow-2xl transition">Send Inquiry</button>
+                    <p id="formStatus" class="hidden text-green-600 font-bold mt-4">Thank you! Our lead designer will call you within 4 hours.</p>
+                </form>
+            </div>
+        </section>
+
+        <footer class="bg-heritage-charcoal text-gray-400 py-20 px-6 md:px-20">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="font-serif text-3xl text-white mb-6">Utsab<span class="text-heritage-gold">Canvas</span></h3>
+                    <p class="text-sm">Dhaka's premier event architectural firm. We build memories, not just events.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">The Experiences</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="weddings.html" class="hover:text-heritage-gold transition">Signature Weddings</a></li>
+                        <li><a href="corporate.html" class="hover:text-heritage-gold transition">Corporate Assets</a></li>
+                        <li><a href="services.html" class="hover:text-heritage-gold transition">Decor & Curation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="about.html" class="hover:text-heritage-gold transition">Our Story</a></li>
+                        <li><a href="gallery.html" class="hover:text-heritage-gold transition">The Wall</a></li>
+                        <li><a href="contact.html" class="hover:text-heritage-gold transition">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Studio</h4>
+                    <p class="text-sm mb-4">Level 4, Road 11, Banani, Dhaka</p>
+                    <p class="text-sm text-heritage-gold">+880 171 122 3344</p>
+                </div>
+            </div>
+            <div class="mt-20 pt-8 border-t border-white/5 text-center text-[10px] uppercase tracking-widest">
+                &copy; 2026 Utsab Canvas Ltd. Designed for Bangladeshi Excellence.
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // 1. Full Menu Functionality
+        const menuTrigger = document.getElementById('menuTrigger');
+        const closeMenu = document.getElementById('closeMenu');
+        const fullMenu = document.getElementById('fullMenu');
+
+        menuTrigger.addEventListener('click', () => fullMenu.classList.remove('translate-x-full'));
+        closeMenu.addEventListener('click', () => fullMenu.classList.add('translate-x-full'));
+
+        // 2. Mood Switcher Logic
+        const moodToggle = document.getElementById('moodToggle');
+        const moodContent = document.getElementById('moodContent');
+        
+        const moods = {
+            wedding: [
+                { title: "Grand Stages", img: "https://images.unsplash.com/photo-1544480617-312953258832?q=80&w=400", desc: "Heritage themes for Gaye Holud and Reception." },
+                { title: "Kacchi Kings", img: "https://images.unsplash.com/photo-1589187151003-0dd00b23f8ff?q=80&w=400", desc: "Premium catering with authentic Bashmati Kacchi." },
+                { title: "Bridal Entry", img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=400", desc: "Cinematic entries with smoke, light, and music." }
+            ],
+            corporate: [
+                { title: "Annual Galas", img: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=400", desc: "Sophisticated branding and stage management." },
+                { title: "Product Launch", img: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=400", desc: "Creating buzz with high-tech visual experiences." },
+                { title: "Logistics Pro", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=400", desc: "Seamless flow for 1000+ corporate delegates." }
+            ]
+        };
+
+        function renderMood(type) {
+            moodContent.innerHTML = moods[type].map(item => `
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition group">
+                    <img src="${item.img}" class="w-full h-48 object-cover rounded-xl mb-6 grayscale group-hover:grayscale-0 transition duration-500">
+                    <h4 class="text-xl font-serif text-heritage-gold mb-2">${item.title}</h4>
+                    <p class="text-sm text-gray-400">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        moodToggle.addEventListener('click', (e) => {
+            if (e.target.dataset.mood) {
+                document.querySelectorAll('.mood-btn').forEach(btn => {
+                    btn.classList.remove('border-heritage-gold', 'opacity-100');
+                    btn.classList.add('border-transparent', 'opacity-50');
+                });
+                e.target.classList.add('border-heritage-gold', 'opacity-100');
+                e.target.classList.remove('border-transparent', 'opacity-50');
+                renderMood(e.target.dataset.mood);
+            }
+        });
+        renderMood('wedding'); // Initial call
+
+        // 3. Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const target = +entry.target.dataset.target;
+                    const count = () => {
+                        const current = +entry.target.innerText;
+                        const inc = target / 100;
+                        if(current < target) {
+                            entry.target.innerText = Math.ceil(current + inc);
+                            setTimeout(count, 30);
+                        } else {
+                            entry.target.innerText = target.toLocaleString();
+                        }
+                    };
+                    count();
+                }
+            });
+        }, { threshold: 1 });
+        counters.forEach(c => observer.observe(c));
+
+        // 4. Accordion Logic
+        document.querySelectorAll('.accordion-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                content.classList.toggle('hidden');
+                icon.classList.toggle('fa-plus');
+                icon.classList.toggle('fa-minus');
+            });
+        });
+
+        // 5. Fee Calculator Logic
+        const guestRange = document.getElementById('guestRange');
+        const guestDisplay = document.getElementById('guestDisplay');
+        const complexLevel = document.getElementById('complexLevel');
+        const feeAmount = document.getElementById('feeAmount');
+
+        function updateFee() {
+            const guests = guestRange.value;
+            const complexity = complexLevel.value;
+            guestDisplay.innerText = guests + " Guests";
+            
+            // Formula: Base (50k) + (Guests * 50) * Complexity
+            const total = 50000 + (guests * 50 * complexity);
+            feeAmount.innerText = Math.round(total).toLocaleString();
+        }
+
+        guestRange.addEventListener('input', updateFee);
+        complexLevel.addEventListener('change', updateFee);
+
+        // 6. Form Submission (Mockup)
+        document.getElementById('quickContact').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('formStatus').classList.remove('hidden');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

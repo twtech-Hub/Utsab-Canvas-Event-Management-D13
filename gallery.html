@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Utsab Canvas - The Living Wall</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"DM Serif Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        heritage: {
+                            gold: '#C5A059',
+                            maroon: '#4A0E0E',
+                            cream: '#FFF9F0',
+                            charcoal: '#1A1A1A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .vertical-text { writing-mode: vertical-rl; text-orientation: mixed; }
+        .gallery-item { transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+        .gallery-item:hover { transform: scale(0.98); }
+        .filter-active { border-color: #C5A059; color: #C5A059; font-weight: bold; }
+        /* Masonry effect for Vanilla */
+        .masonry { column-count: 1; column-gap: 1rem; }
+        @media (min-width: 768px) { .masonry { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry { column-count: 3; } }
+        .break-inside { break-inside: avoid; margin-bottom: 1rem; }
+    </style>
+</head>
+<body class="bg-heritage-cream text-heritage-charcoal font-sans selection:bg-heritage-gold selection:text-white">
+
+    <nav class="fixed left-0 top-0 h-screen w-20 md:w-24 border-r border-heritage-gold/20 flex flex-col justify-between items-center py-10 z-50 bg-heritage-cream">
+        <a href="index.html" class="text-2xl font-serif text-heritage-maroon rotate-180 vertical-text tracking-tighter">UTSAB <span class="text-heritage-gold">CANVAS</span></a>
+        <div class="flex flex-col gap-8 items-center">
+            <button id="menuTrigger" class="group flex flex-col gap-2 p-4">
+                <span class="w-8 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+                <span class="w-5 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+                <span class="w-8 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-4">
+            <a href="#" class="text-heritage-maroon hover:text-heritage-gold transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="text-heritage-maroon hover:text-heritage-gold transition"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </nav>
+
+    <div id="fullMenu" class="fixed inset-0 bg-heritage-maroon z-[60] transform translate-x-full transition-transform duration-700 ease-in-out flex">
+        <div class="w-24 border-r border-white/10 hidden md:block"></div>
+        <div class="flex-1 flex flex-col justify-center px-12 md:px-24 relative">
+            <button id="closeMenu" class="absolute top-10 right-10 text-white text-4xl">&times;</button>
+            <ul class="space-y-6 text-white font-serif">
+                <li><a href="index.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">The Entrance</a></li>
+                <li><a href="weddings.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">Weddings</a></li>
+                <li><a href="corporate.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">Corporate</a></li>
+                <li><a href="services.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">The Craft</a></li>
+                <li><a href="pricing.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">Investment</a></li>
+                <li><a href="gallery.html" class="text-5xl md:text-7xl text-heritage-gold transition">Gallery</a></li>
+                <li><a href="about.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">About Us</a></li>
+                <li><a href="contact.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="ml-20 md:ml-24">
+        
+        <section class="pt-32 pb-16 px-6 md:px-20">
+            <div class="max-w-4xl">
+                <span class="text-heritage-gold font-bold tracking-[0.4em] uppercase text-xs mb-4 block">Visual Archive</span>
+                <h1 class="text-6xl md:text-9xl font-serif mb-8">The Living <span class="italic text-heritage-maroon">Wall</span>.</h1>
+                <p class="text-lg text-gray-500 max-w-xl italic">A curated collection of atmospheres we've built across Bangladesh. Filter by mood to find your inspiration.</p>
+            </div>
+        </section>
+
+        <section class="px-6 md:px-20 pb-12 overflow-x-auto hide-scroll">
+            <div class="flex gap-8 border-b border-gray-100 py-4 min-w-max" id="filterBar">
+                <button class="filter-btn filter-active uppercase text-[10px] tracking-[0.3em]" data-filter="all">All Moments</button>
+                <button class="filter-btn uppercase text-[10px] tracking-[0.3em] text-gray-400 hover:text-heritage-gold transition" data-filter="wedding">Traditional Biye</button>
+                <button class="filter-btn uppercase text-[10px] tracking-[0.3em] text-gray-400 hover:text-heritage-gold transition" data-filter="corporate">Global Corporate</button>
+                <button class="filter-btn uppercase text-[10px] tracking-[0.3em] text-gray-400 hover:text-heritage-gold transition" data-filter="decor">Floral & Decor</button>
+                <button class="filter-btn uppercase text-[10px] tracking-[0.3em] text-gray-400 hover:text-heritage-gold transition" data-filter="candid">Atmospheric</button>
+            </div>
+        </section>
+
+        <section class="px-6 md:px-20 pb-32">
+            <div class="masonry" id="galleryGrid">
+                </div>
+        </section>
+
+        <section class="py-24 bg-heritage-maroon text-white px-6 md:px-20 overflow-hidden relative">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')] opacity-10"></div>
+            <div class="grid md:grid-cols-2 gap-20 items-center relative z-10">
+                <div class="h-[600px] rounded-full overflow-hidden border-8 border-white/5">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1000" class="w-full h-full object-cover" alt="Detail">
+                </div>
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-serif mb-8 italic">Every image is <br> a promise kept.</h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        In Bangladesh, an event is a family's pride or a company's reputation. Our gallery doesn't just show decor; it shows the perfection we demand from our vendors and our team.
+                    </p>
+                    <div class="flex gap-12">
+                        <div>
+                            <p class="text-3xl font-serif text-heritage-gold">500+</p>
+                            <p class="text-[10px] uppercase tracking-widest text-gray-400">Dhaka Weddings</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-serif text-heritage-gold">120+</p>
+                            <p class="text-[10px] uppercase tracking-widest text-gray-400">Corporate Galas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <h3 class="text-3xl font-serif mb-10">Generate Your Mood Board</h3>
+                <p class="text-gray-500 mb-12">Click colors to see how we blend them in real events.</p>
+                <div class="flex justify-center gap-4 mb-16">
+                    <button class="color-dot w-12 h-12 rounded-full bg-red-900 border-4 border-white shadow-lg" data-color="maroon"></button>
+                    <button class="color-dot w-12 h-12 rounded-full bg-yellow-500 border-4 border-white shadow-lg" data-color="gold"></button>
+                    <button class="color-dot w-12 h-12 rounded-full bg-emerald-900 border-4 border-white shadow-lg" data-color="emerald"></button>
+                    <button class="color-dot w-12 h-12 rounded-full bg-white border-4 border-gray-100 shadow-lg" data-color="white"></button>
+                </div>
+                <div id="moodResult" class="grid grid-cols-2 md:grid-cols-4 gap-4 h-64 opacity-100 transition-opacity duration-500">
+                    </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 border-t border-gray-100">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-8">
+                <h2 class="text-4xl font-serif italic text-heritage-maroon">The Raw Canvas.</h2>
+                <p class="text-gray-500 max-w-md text-sm">We believe in transparency. See how we build, coordinate, and transform empty convention centers into dreamscapes.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=400" class="rounded-2xl h-48 w-full object-cover grayscale hover:grayscale-0 transition duration-500 cursor-help" title="Stage Construction">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=400" class="rounded-2xl h-48 w-full object-cover grayscale hover:grayscale-0 transition duration-500 cursor-help" title="Lighting Calibration">
+                <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=400" class="rounded-2xl h-48 w-full object-cover grayscale hover:grayscale-0 transition duration-500 cursor-help" title="Kitchen Supervision">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400" class="rounded-2xl h-48 w-full object-cover grayscale hover:grayscale-0 transition duration-500 cursor-help" title="VVIP Protocol Walkthrough">
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-heritage-charcoal text-white text-center">
+            <h2 class="text-3xl font-serif mb-12">Cinematic Recaps</h2>
+            <div class="max-w-5xl mx-auto relative group cursor-pointer">
+                <div class="aspect-video rounded-[40px] overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200" class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition duration-1000">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-20 h-20 rounded-full border-2 border-heritage-gold flex items-center justify-center text-heritage-gold group-hover:bg-heritage-gold group-hover:text-heritage-charcoal transition">
+                            <i class="fa-solid fa-play text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-6 font-serif italic text-heritage-gold">Grand Opening: Fintech Summit 2026</p>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20">
+            <h2 class="text-center text-2xl font-serif mb-16 uppercase tracking-widest text-gray-400">Captured Gratitude</h2>
+            <div class="flex overflow-x-auto gap-8 hide-scroll pb-10">
+                <div class="min-w-[300px] p-8 bg-white border border-gray-100 rounded-3xl">
+                    <p class="text-sm italic text-gray-600 mb-6">"Seeing the photos is one thing, but being in the room they built was magical. Truly the best in Bangladesh."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-heritage-gold"></div>
+                        <span class="font-bold text-xs uppercase">The Ahmed Family</span>
+                    </div>
+                </div>
+                <div class="min-w-[300px] p-8 bg-white border border-gray-100 rounded-3xl">
+                    <p class="text-sm italic text-gray-600 mb-6">"Their corporate execution at ICCB was flawless. The gallery speaks for itself, but their timing is their real art."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-heritage-maroon"></div>
+                        <span class="font-bold text-xs uppercase">Marketing Lead, Unilever</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 text-center">
+            <h2 class="text-4xl font-serif mb-8">Inspired by our work?</h2>
+            <a href="pricing.html" class="inline-block bg-heritage-maroon text-white px-12 py-5 rounded-full hover:bg-heritage-gold transition-all duration-500 shadow-2xl">View Our Investment Tiers</a>
+        </section>
+
+        <footer class="bg-heritage-charcoal text-gray-400 py-20 px-6 md:px-20">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="font-serif text-3xl text-white mb-6">Utsab<span class="text-heritage-gold">Canvas</span></h3>
+                    <p class="text-sm">Exquisite events for Bangladesh's most discerning families.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">The Experiences</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="weddings.html" class="hover:text-heritage-gold transition">Signature Weddings</a></li>
+                        <li><a href="corporate.html" class="hover:text-heritage-gold transition">Corporate Assets</a></li>
+                        <li><a href="services.html" class="hover:text-heritage-gold transition">Decor & Curation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="about.html" class="hover:text-heritage-gold transition">Our Story</a></li>
+                        <li><a href="gallery.html" class="hover:text-heritage-gold transition">The Wall</a></li>
+                        <li><a href="contact.html" class="hover:text-heritage-gold transition">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Studio</h4>
+                    <p class="text-sm">Banani, Dhaka, Bangladesh</p>
+                    <p class="text-sm text-heritage-gold">+880 171 122 3344</p>
+                </div>
+            </div>
+            <div class="mt-20 pt-8 border-t border-white/5 text-center text-[10px] uppercase tracking-widest">
+                &copy; 2026 Utsab Canvas Ltd. | Architecting Memories.
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Data for the Gallery
+        const galleryData = [
+            { type: 'wedding', img: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=600', title: 'Royal Walima', loc: 'ICCB Hall 4' },
+            { type: 'corporate', img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=600', title: 'Fintech Gala', loc: 'Radisson Blu' },
+            { type: 'decor', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600', title: 'Floral Arches', loc: 'Gulshan Club' },
+            { type: 'candid', img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600', title: 'Night Ambiance', loc: 'Private Farm' },
+            { type: 'wedding', img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=600', title: 'Gaye Holud', loc: 'Banani Lawn' },
+            { type: 'corporate', img: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=600', title: 'AGM 2026', loc: 'BICC' },
+            { type: 'decor', img: 'https://images.unsplash.com/photo-1522413423274-9d67665837a1?q=80&w=600', title: 'Mughal Motifs', loc: 'Senakunja' },
+            { type: 'candid', img: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=600', title: 'The Entrance', loc: 'InterContinental' }
+        ];
+
+        const grid = document.getElementById('galleryGrid');
+        
+        function renderGallery(filter = 'all') {
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? galleryData : galleryData.filter(item => item.type === filter);
+            
+            filtered.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'break-inside gallery-item relative group overflow-hidden rounded-3xl cursor-crosshair';
+                div.innerHTML = `
+                    <img src="${item.img}" class="w-full grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute inset-0 bg-heritage-maroon/80 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-center items-center text-white text-center p-6">
+                        <h4 class="font-serif text-2xl mb-1">${item.title}</h4>
+                        <p class="text-[10px] uppercase tracking-widest text-heritage-gold">${item.loc}</p>
+                    </div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        // Filter Logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('filter-active', 'text-heritage-gold'));
+                btn.classList.add('filter-active');
+                renderGallery(btn.dataset.filter);
+            });
+        });
+
+        // Mood Board Generator
+        const moodBoardData = {
+            maroon: ['https://images.unsplash.com/photo-1544480617-312953258832?q=80&w=200', 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=200', 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=200', 'https://images.unsplash.com/photo-1595981267035-21045a62017d?q=80&w=200'],
+            gold: ['https://images.unsplash.com/photo-1510076857177-7470076d4098?q=80&w=200', 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=200', 'https://images.unsplash.com/photo-1522413423274-9d67665837a1?q=80&w=200', 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=200'],
+            emerald: ['https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=200', 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=200', 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=200', 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=200'],
+            white: ['https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=200', 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=200', 'https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=200', 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=200']
+        };
+
+        document.querySelectorAll('.color-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                const color = dot.dataset.color;
+                const result = document.getElementById('moodResult');
+                result.style.opacity = '0';
+                setTimeout(() => {
+                    result.innerHTML = moodBoardData[color].map(img => `<img src="${img}" class="w-full h-full object-cover rounded-xl shadow-sm">`).join('');
+                    result.style.opacity = '1';
+                }, 300);
+            });
+        });
+
+        // Menu Logic
+        const menuTrigger = document.getElementById('menuTrigger');
+        const closeMenu = document.getElementById('closeMenu');
+        const fullMenu = document.getElementById('fullMenu');
+        menuTrigger.addEventListener('click', () => fullMenu.classList.remove('translate-x-full'));
+        closeMenu.addEventListener('click', () => fullMenu.classList.add('translate-x-full'));
+
+        // Init
+        renderGallery();
+        document.querySelector('.color-dot').click();
+    </script>
+</body>
+</html>

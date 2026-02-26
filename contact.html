@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquire | Utsab Canvas - Start Your Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"DM Serif Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        heritage: {
+                            gold: '#C5A059',
+                            maroon: '#4A0E0E',
+                            cream: '#FFF9F0',
+                            charcoal: '#1A1A1A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .vertical-text { writing-mode: vertical-rl; text-orientation: mixed; }
+        .form-step { display: none; }
+        .form-step-active { display: block; animation: slideIn 0.5s ease forwards; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .glass-box { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body class="bg-heritage-cream text-heritage-charcoal font-sans selection:bg-heritage-gold selection:text-white">
+
+    <nav class="fixed left-0 top-0 h-screen w-20 md:w-24 border-r border-heritage-gold/20 flex flex-col justify-between items-center py-10 z-50 bg-heritage-cream">
+        <a href="index.html" class="text-2xl font-serif text-heritage-maroon rotate-180 vertical-text tracking-tighter">UTSAB <span class="text-heritage-gold">CANVAS</span></a>
+        <div class="flex flex-col gap-8 items-center">
+            <button id="menuTrigger" class="group flex flex-col gap-2 p-4">
+                <span class="w-8 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+                <span class="w-5 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+                <span class="w-8 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-4">
+            <a href="#" class="text-heritage-maroon hover:text-heritage-gold transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="text-heritage-maroon hover:text-heritage-gold transition"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </nav>
+
+    <div id="fullMenu" class="fixed inset-0 bg-heritage-maroon z-[60] transform translate-x-full transition-transform duration-700 ease-in-out flex">
+        <div class="w-24 border-r border-white/10 hidden md:block"></div>
+        <div class="flex-1 flex flex-col justify-center px-12 md:px-24 relative">
+            <button id="closeMenu" class="absolute top-10 right-10 text-white text-4xl">&times;</button>
+            <ul class="space-y-6 text-white font-serif">
+                <li><a href="index.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">The Entrance</a></li>
+                <li><a href="weddings.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">Weddings</a></li>
+                <li><a href="corporate.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">Corporate</a></li>
+                <li><a href="services.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">The Craft</a></li>
+                <li><a href="pricing.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">Investment</a></li>
+                <li><a href="gallery.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">Gallery</a></li>
+                <li><a href="about.html" class="text-5xl md:text-7xl hover:text-heritage-gold transition">About Us</a></li>
+                <li><a href="contact.html" class="text-5xl md:text-7xl text-heritage-gold transition">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="ml-20 md:ml-24">
+        
+        <section class="pt-32 pb-16 px-6 md:px-20 bg-heritage-charcoal text-white">
+            <div class="max-w-4xl">
+                <span class="text-heritage-gold font-bold tracking-[0.4em] uppercase text-xs mb-4 block">Reservation & Inquiry</span>
+                <h1 class="text-6xl md:text-9xl font-serif mb-8 leading-tight">Secure Your <br> <span class="italic text-heritage-gold">Canvas</span>.</h1>
+                <p class="text-lg text-gray-400 max-w-xl italic">Due to our exclusive "3-event-per-month" policy, we recommend booking 4-6 months in advance for the winter season.</p>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-white">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-12 flex justify-between items-center border-b border-gray-100 pb-8">
+                    <div>
+                        <h2 class="text-2xl font-serif text-heritage-maroon" id="stepTitle">Basic Information</h2>
+                        <p class="text-xs text-gray-400 uppercase tracking-widest mt-1">Step <span id="stepNum">1</span> of 3</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-heritage-gold" id="dot1"></div>
+                        <div class="w-3 h-3 rounded-full bg-gray-200" id="dot2"></div>
+                        <div class="w-3 h-3 rounded-full bg-gray-200" id="dot3"></div>
+                    </div>
+                </div>
+
+                <form id="conciergeForm" class="min-h-[400px]">
+                    <div class="form-step form-step-active" id="step1">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Full Name</label>
+                                <input type="text" id="userName" required class="w-full border-b-2 border-gray-100 py-4 focus:border-heritage-gold outline-none text-xl font-serif">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Phone Number (BD)</label>
+                                <input type="tel" id="userPhone" placeholder="017..." required class="w-full border-b-2 border-gray-100 py-4 focus:border-heritage-gold outline-none text-xl font-serif">
+                            </div>
+                        </div>
+                        <div class="mt-8 space-y-2">
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Email Address</label>
+                            <input type="email" id="userEmail" required class="w-full border-b-2 border-gray-100 py-4 focus:border-heritage-gold outline-none text-xl font-serif">
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step2">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-4">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Nature of Event</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" class="opt-btn border p-4 rounded-xl text-xs font-bold hover:border-heritage-gold transition">Wedding</button>
+                                    <button type="button" class="opt-btn border p-4 rounded-xl text-xs font-bold hover:border-heritage-gold transition">Corporate</button>
+                                    <button type="button" class="opt-btn border p-4 rounded-xl text-xs font-bold hover:border-heritage-gold transition">Social Gala</button>
+                                    <button type="button" class="opt-btn border p-4 rounded-xl text-xs font-bold hover:border-heritage-gold transition">Other</button>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Expected Guests</label>
+                                <select class="w-full border-b-2 border-gray-100 py-4 focus:border-heritage-gold outline-none font-serif">
+                                    <option>Less than 200</option>
+                                    <option>200 - 500</option>
+                                    <option>500 - 1500</option>
+                                    <option>1500+</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step3">
+                        <div class="space-y-8">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Event Date (Approx)</label>
+                                <input type="date" class="w-full border-b-2 border-gray-100 py-4 focus:border-heritage-gold outline-none font-serif text-xl">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400">The Vision / Challenge</label>
+                                <textarea placeholder="Tell us about your dream theme or specific logistical needs..." class="w-full border-b-2 border-gray-100 py-4 focus:border-heritage-gold outline-none font-serif h-32"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-20 flex justify-between items-center">
+                        <button type="button" id="prevBtn" class="text-gray-400 font-bold uppercase text-[10px] tracking-widest invisible">Back</button>
+                        <button type="button" id="nextBtn" class="bg-heritage-maroon text-white px-12 py-5 rounded-full font-bold shadow-2xl hover:bg-heritage-gold transition">Next Step</button>
+                        <button type="submit" id="submitBtn" class="hidden bg-heritage-gold text-white px-12 py-5 rounded-full font-bold shadow-2xl hover:bg-heritage-maroon transition">Submit Inquiry</button>
+                    </div>
+                </form>
+
+                <div id="successMsg" class="hidden text-center py-20">
+                    <i class="fa-solid fa-circle-check text-6xl text-green-600 mb-6"></i>
+                    <h3 class="text-3xl font-serif mb-4">Inquiry Received.</h3>
+                    <p class="text-gray-500">A lead architect will call you within the next 4 hours for a preliminary discussion.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-heritage-cream border-y border-gray-100">
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div class="p-10 bg-white rounded-[40px] shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-4xl text-green-600 mb-6"></i>
+                    <h4 class="font-serif text-xl mb-2">Instant Chat</h4>
+                    <p class="text-xs text-gray-500 mb-6">Best for quick availability checks.</p>
+                    <a href="#" class="font-bold text-heritage-maroon border-b border-heritage-maroon">+880 1711 000000</a>
+                </div>
+                <div class="p-10 bg-white rounded-[40px] shadow-sm">
+                    <i class="fa-solid fa-phone text-4xl text-heritage-gold mb-6"></i>
+                    <h4 class="font-serif text-xl mb-2">Voice Call</h4>
+                    <p class="text-xs text-gray-500 mb-6">Mon-Sat, 10 AM to 8 PM</p>
+                    <a href="#" class="font-bold text-heritage-maroon border-b border-heritage-maroon">+880 2 988 0000</a>
+                </div>
+                <div class="p-10 bg-white rounded-[40px] shadow-sm">
+                    <i class="fa-solid fa-envelope text-4xl text-heritage-maroon mb-6"></i>
+                    <h4 class="font-serif text-xl mb-2">Formal Brief</h4>
+                    <p class="text-xs text-gray-500 mb-6">Send us your RFP or Deck.</p>
+                    <a href="mailto:hello@utsabcanvas.com.bd" class="font-bold text-heritage-maroon border-b border-heritage-maroon">hello@utsabcanvas.com.bd</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 md:px-20 grid md:grid-cols-2 gap-20 items-center">
+            <div class="relative h-[500px] bg-heritage-charcoal rounded-[60px] overflow-hidden">
+                <div class="absolute inset-0 opacity-30 grayscale contrast-125">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="bg-heritage-maroon p-6 rounded-full shadow-2xl animate-pulse">
+                        <i class="fa-solid fa-location-dot text-white text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-4xl font-serif mb-8">Visit the <span class="italic text-heritage-gold">Atelier</span>.</h2>
+                <p class="text-gray-600 mb-8 leading-relaxed">Our Banani studio is where the magic is architected. Join us for a cup of premium Sylhet tea and browse through our physical material library—touch the brass, feel the velvet, and see the scale.</p>
+                <div class="space-y-4 text-sm">
+                    <p><strong>Studio Address:</strong> House 12, Road 11, Block C, Banani, Dhaka 1213</p>
+                    <p><strong>Hours:</strong> Saturday — Thursday, 10:00 — 20:00</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 md:px-20 bg-heritage-maroon text-white flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-6">
+                <i class="fa-solid fa-clock-rotate-left text-4xl text-heritage-gold"></i>
+                <div>
+                    <h4 class="font-bold">24/7 Crisis Response</h4>
+                    <p class="text-xs text-gray-400">For active events only. Our field directors are always one call away.</p>
+                </div>
+            </div>
+            <a href="#" class="border border-white/20 px-8 py-3 rounded-full text-xs font-bold hover:bg-white hover:text-heritage-maroon transition">Active Event Hotline</a>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 text-center">
+            <h3 class="text-2xl font-serif mb-10">Common Questions</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="pricing.html" class="px-6 py-2 border border-gray-200 rounded-full text-xs font-bold hover:bg-heritage-cream transition">Do you work on Fridays?</a>
+                <a href="services.html" class="px-6 py-2 border border-gray-200 rounded-full text-xs font-bold hover:bg-heritage-cream transition">Outside Dhaka fees?</a>
+                <a href="gallery.html" class="px-6 py-2 border border-gray-200 rounded-full text-xs font-bold hover:bg-heritage-cream transition">Sample contracts?</a>
+            </div>
+        </section>
+
+        <section class="py-24 bg-heritage-charcoal text-white overflow-hidden">
+            <div class="px-6 md:px-20 mb-12 flex justify-between items-end">
+                <h2 class="text-3xl font-serif italic">Real-time Joy.</h2>
+                <p class="text-[10px] uppercase tracking-widest text-gray-500">Follow us @utsabcanvas</p>
+            </div>
+            <div class="flex gap-4 animate-scroll whitespace-nowrap">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=300" class="h-48 w-48 object-cover rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=300" class="h-48 w-48 object-cover rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=300" class="h-48 w-48 object-cover rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=300" class="h-48 w-48 object-cover rounded-2xl">
+                <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=300" class="h-48 w-48 object-cover rounded-2xl">
+            </div>
+        </section>
+
+        <section class="py-16 px-6 md:px-20 text-center bg-white border-t border-gray-100">
+            <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-4">Are you a creator?</p>
+            <h4 class="text-xl font-serif mb-6">Join our pool of artisans & vendors.</h4>
+            <a href="#" class="text-heritage-gold font-bold underline">Partner with Canvas</a>
+        </section>
+
+        <section class="py-8 px-6 md:px-20 bg-heritage-cream text-center text-[10px] uppercase tracking-widest text-gray-400">
+            <div class="flex justify-center gap-8">
+                <a href="#" class="hover:text-heritage-maroon transition">Privacy Policy</a>
+                <a href="#" class="hover:text-heritage-maroon transition">Terms of Service</a>
+                <a href="#" class="hover:text-heritage-maroon transition">Refund Policy</a>
+            </div>
+        </section>
+
+        <footer class="bg-heritage-charcoal text-gray-400 py-20 px-6 md:px-20">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="font-serif text-3xl text-white mb-6">Utsab<span class="text-heritage-gold">Canvas</span></h3>
+                    <p class="text-sm">Exquisite events for Bangladesh's most discerning families.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">The Experiences</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="weddings.html" class="hover:text-heritage-gold transition">Signature Weddings</a></li>
+                        <li><a href="corporate.html" class="hover:text-heritage-gold transition">Corporate Assets</a></li>
+                        <li><a href="services.html" class="hover:text-heritage-gold transition">Decor & Curation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="about.html" class="hover:text-heritage-gold transition">Our Story</a></li>
+                        <li><a href="gallery.html" class="hover:text-heritage-gold transition">The Wall</a></li>
+                        <li><a href="contact.html" class="hover:text-heritage-gold transition">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Studio</h4>
+                    <p class="text-sm">Banani, Dhaka, Bangladesh</p>
+                    <p class="text-sm text-heritage-gold">+880 171 122 3344</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Form Logic
+        let currentStep = 1;
+        const totalSteps = 3;
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const stepTitle = document.getElementById('stepTitle');
+        const stepNum = document.getElementById('stepNum');
+
+        const titles = ["Basic Information", "Event Details", "Logistics & Vision"];
+
+        function updateStep() {
+            document.querySelectorAll('.form-step').forEach(step => step.classList.remove('form-step-active'));
+            document.getElementById(`step${currentStep}`).classList.add('form-step-active');
+            
+            stepTitle.innerText = titles[currentStep-1];
+            stepNum.innerText = currentStep;
+
+            // Dots
+            for(let i=1; i<=3; i++) {
+                document.getElementById(`dot${i}`).className = i <= currentStep ? 'w-3 h-3 rounded-full bg-heritage-gold' : 'w-3 h-3 rounded-full bg-gray-200';
+            }
+
+            // Buttons
+            prevBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+            if(currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if(currentStep < totalSteps) { currentStep++; updateStep(); }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if(currentStep > 1) { currentStep--; updateStep(); }
+        });
+
+        document.getElementById('conciergeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('conciergeForm').classList.add('hidden');
+            document.getElementById('successMsg').classList.remove('hidden');
+            document.querySelector('.mb-12').classList.add('hidden');
+        });
+
+        // Option Button Logic
+        document.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('bg-heritage-gold', 'text-white'));
+                btn.classList.add('bg-heritage-gold', 'text-white');
+            });
+        });
+
+        // Menu Logic
+        const menuTrigger = document.getElementById('menuTrigger');
+        const closeMenu = document.getElementById('closeMenu');
+        const fullMenu = document.getElementById('fullMenu');
+        menuTrigger.addEventListener('click', () => fullMenu.classList.remove('translate-x-full'));
+        closeMenu.addEventListener('click', () => fullMenu.classList.add('translate-x-full'));
+    </script>
+</body>
+</html>

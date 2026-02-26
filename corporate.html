@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Events | Utsab Canvas - Executive Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"DM Serif Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        heritage: {
+                            gold: '#C5A059',
+                            maroon: '#4A0E0E',
+                            cream: '#FFF9F0',
+                            charcoal: '#1A1A1A',
+                            slate: '#2C3E50'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .vertical-text { writing-mode: vertical-rl; text-orientation: mixed; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .blueprint-bg { background-image: radial-gradient(#C5A059 0.5px, transparent 0.5px); background-size: 30px 30px; }
+    </style>
+</head>
+<body class="bg-heritage-charcoal text-white font-sans selection:bg-heritage-gold selection:text-heritage-charcoal">
+
+    <nav class="fixed left-0 top-0 h-screen w-20 md:w-24 border-r border-white/10 flex flex-col justify-between items-center py-10 z-50 bg-heritage-charcoal">
+        <a href="index.html" class="text-2xl font-serif text-heritage-gold rotate-180 vertical-text tracking-tighter">UTSAB <span class="text-white">CANVAS</span></a>
+        <div class="flex flex-col gap-8 items-center">
+            <button id="menuTrigger" class="group flex flex-col gap-2 p-4">
+                <span class="w-8 h-0.5 bg-white group-hover:bg-heritage-gold transition"></span>
+                <span class="w-5 h-0.5 bg-white group-hover:bg-heritage-gold transition"></span>
+                <span class="w-8 h-0.5 bg-white group-hover:bg-heritage-gold transition"></span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-4">
+            <a href="#" class="text-white hover:text-heritage-gold transition"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="text-white hover:text-heritage-gold transition"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+    </nav>
+
+    <div id="fullMenu" class="fixed inset-0 bg-heritage-maroon z-[60] transform translate-x-full transition-transform duration-700 ease-in-out flex">
+        <div class="w-24 border-r border-white/10 hidden md:block"></div>
+        <div class="flex-1 flex flex-col justify-center px-12 md:px-24 relative">
+            <button id="closeMenu" class="absolute top-10 right-10 text-white text-4xl">&times;</button>
+            <ul class="space-y-6">
+                <li><a href="index.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">The Entrance</a></li>
+                <li><a href="weddings.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Weddings</a></li>
+                <li><a href="corporate.html" class="text-5xl md:text-7xl font-serif text-heritage-gold transition">Corporate</a></li>
+                <li><a href="services.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">The Craft</a></li>
+                <li><a href="pricing.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Investment</a></li>
+                <li><a href="gallery.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Gallery</a></li>
+                <li><a href="about.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">About Us</a></li>
+                <li><a href="contact.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="ml-20 md:ml-24">
+        
+        <section class="min-h-screen flex flex-col justify-center px-6 md:px-20 relative">
+            <div class="absolute inset-0 blueprint-bg opacity-10"></div>
+            <div class="max-w-5xl z-10">
+                <span class="text-heritage-gold font-bold tracking-[0.4em] uppercase text-xs mb-6 block">Precision. Protocol. Presence.</span>
+                <h1 class="text-6xl md:text-9xl font-serif mb-8 leading-tight">The Brand <br> <span class="italic text-heritage-gold">Architecture</span>.</h1>
+                <p class="text-xl text-gray-400 leading-relaxed max-w-2xl mb-12">
+                    In the corporate world of Bangladesh, an event is a statement of power. We provide the infrastructure for high-stakes AGMs, press meets, and national summits where there is zero margin for error.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#booking" class="bg-white text-heritage-charcoal px-10 py-5 rounded-full font-bold hover:bg-heritage-gold hover:text-white transition-all shadow-2xl">Book a Presentation</a>
+                    <a href="gallery.html" class="border border-white/20 text-white px-10 py-5 rounded-full font-bold hover:bg-white/10 transition-all">View Case Studies</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 md:px-20 bg-white text-heritage-charcoal">
+            <h2 class="text-4xl font-serif mb-16 text-center">Engineered for Every Sector</h2>
+            <div class="grid md:grid-cols-3 gap-1">
+                <div class="group border border-gray-100 p-12 hover:bg-heritage-charcoal hover:text-white transition-all duration-500 cursor-pointer">
+                    <i class="fa-solid fa-building-columns text-4xl mb-8 text-heritage-gold"></i>
+                    <h3 class="text-2xl font-serif mb-4">Banking & Finance</h3>
+                    <p class="text-sm opacity-70">Confidential AGMs, shareholder meetings, and premium lounge setups for top-tier investors.</p>
+                </div>
+                <div class="group border border-gray-100 p-12 hover:bg-heritage-charcoal hover:text-white transition-all duration-500 cursor-pointer">
+                    <i class="fa-solid fa-microchip text-4xl mb-8 text-heritage-gold"></i>
+                    <h3 class="text-2xl font-serif mb-4">Tech & Telecom</h3>
+                    <p class="text-sm opacity-70">High-tech product launches with 3D projection mapping and live global streaming.</p>
+                </div>
+                <div class="group border border-gray-100 p-12 hover:bg-heritage-charcoal hover:text-white transition-all duration-500 cursor-pointer">
+                    <i class="fa-solid fa-shirt text-4xl mb-8 text-heritage-gold"></i>
+                    <h3 class="text-2xl font-serif mb-4">RMG & Export</h3>
+                    <p class="text-sm opacity-70">Buyer summits and industrial award ceremonies showcasing Bangladesh's global reach.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 md:px-20 bg-heritage-cream text-heritage-charcoal overflow-hidden">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=800" class="rounded-[60px] shadow-2xl" alt="Conference">
+                    <div class="absolute inset-0 border-2 border-heritage-gold m-6 rounded-[50px] pointer-events-none"></div>
+                </div>
+                <div>
+                    <h2 class="text-4xl font-serif mb-8">Military-Grade Logistics</h2>
+                    <div class="space-y-8" id="protocolSteps">
+                        <div class="protocol-item group cursor-pointer" data-step="1">
+                            <div class="flex justify-between items-center border-b border-heritage-charcoal/10 pb-4">
+                                <h4 class="text-xl font-bold group-hover:text-heritage-gold transition">01. Security & VVIP Access</h4>
+                                <i class="fa-solid fa-shield-halved text-heritage-gold"></i>
+                            </div>
+                            <p class="text-sm mt-4 hidden text-gray-500">Dedicated protocol officers to handle Minister-level security and restricted access zones.</p>
+                        </div>
+                        <div class="protocol-item group cursor-pointer" data-step="2">
+                            <div class="flex justify-between items-center border-b border-heritage-charcoal/10 pb-4">
+                                <h4 class="text-xl font-bold group-hover:text-heritage-gold transition">02. Triple-Backup Power</h4>
+                                <i class="fa-solid fa-bolt text-heritage-gold"></i>
+                            </div>
+                            <p class="text-sm mt-4 hidden text-gray-500">Dual generators and online UPS systems for a truly "Blackout-Proof" event experience.</p>
+                        </div>
+                        <div class="protocol-item group cursor-pointer" data-step="3">
+                            <div class="flex justify-between items-center border-b border-heritage-charcoal/10 pb-4">
+                                <h4 class="text-xl font-bold group-hover:text-heritage-gold transition">03. Real-time Flow Control</h4>
+                                <i class="fa-solid fa-walkie-talkie text-heritage-gold"></i>
+                            </div>
+                            <p class="text-sm mt-4 hidden text-gray-500">Multi-channel radio communication across 50+ staff to ensure minute-by-minute execution.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 md:px-20 bg-heritage-charcoal text-white text-center">
+            <h2 class="text-4xl font-serif mb-12">The Tech Stack</h2>
+            <div class="flex flex-wrap justify-center gap-6 mb-16">
+                <button class="tech-btn px-8 py-3 rounded-full border border-heritage-gold text-heritage-gold hover:bg-heritage-gold hover:text-white transition" data-view="led">P2 LED Screens</button>
+                <button class="tech-btn px-8 py-3 rounded-full border border-white/20 hover:border-heritage-gold transition" data-view="audio">Line Array Audio</button>
+                <button class="tech-btn px-8 py-3 rounded-full border border-white/20 hover:border-heritage-gold transition" data-view="hybrid">Hybrid Zoom Hub</button>
+            </div>
+            <div id="techDisplay" class="max-w-4xl mx-auto h-96 rounded-[40px] overflow-hidden relative">
+                <img id="techImg" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=1000" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-heritage-charcoal p-10 flex items-end">
+                    <p id="techDesc" class="text-xl italic font-serif">High-definition LED backdrops for cinematic branding.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 md:px-20 bg-white text-heritage-charcoal grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-serif mb-6 italic">Gourmet Protocol.</h2>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    Corporate catering requires balance. From quick-serve executive lunch boxes to sit-down five-course French service, our culinary team manages the highest standards of international hospitality in Dhaka.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-6 bg-heritage-cream rounded-2xl">
+                        <i class="fa-solid fa-mug-hot text-heritage-gold mb-3"></i>
+                        <h4 class="font-bold">Artisan Coffee Bar</h4>
+                    </div>
+                    <div class="p-6 bg-heritage-cream rounded-2xl">
+                        <i class="fa-solid fa-leaf text-heritage-gold mb-3"></i>
+                        <h4 class="font-bold">Dietary Sensitive</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=500" class="rounded-3xl h-64 w-full object-cover" alt="Coffee">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=500" class="rounded-3xl h-64 w-full object-cover translate-y-12" alt="Plate">
+            </div>
+        </section>
+
+        <section class="py-32 px-6 md:px-20 bg-heritage-slate text-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <i class="fa-solid fa-location-crosshairs text-5xl text-heritage-gold mb-8"></i>
+                <h2 class="text-4xl font-serif mb-6">Strategic Locations</h2>
+                <p class="text-gray-400 mb-12">We maintain field offices near Dhaka's major corporate hubs for instant response.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-8 glass-card rounded-2xl">
+                        <h4 class="font-bold text-heritage-gold mb-2">Gulshan/Banani</h4>
+                        <p class="text-xs">Headquarters & Design Studio</p>
+                    </div>
+                    <div class="p-8 glass-card rounded-2xl">
+                        <h4 class="font-bold text-heritage-gold mb-2">Purbachal</h4>
+                        <p class="text-xs">Logistics & Warehouse Hub</p>
+                    </div>
+                    <div class="p-8 glass-card rounded-2xl">
+                        <h4 class="font-bold text-heritage-gold mb-2">Chittagong</h4>
+                        <p class="text-xs">Regional Activation Team</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-white border-y border-gray-100 overflow-hidden">
+            <div class="flex gap-20 items-center animate-scroll whitespace-nowrap">
+                <span class="text-2xl font-serif text-gray-300 uppercase tracking-widest">Grameenphone</span>
+                <span class="text-2xl font-serif text-gray-300 uppercase tracking-widest">Standard Chartered</span>
+                <span class="text-2xl font-serif text-gray-300 uppercase tracking-widest">Unilever BD</span>
+                <span class="text-2xl font-serif text-gray-300 uppercase tracking-widest">BAT Bangladesh</span>
+                <span class="text-2xl font-serif text-gray-300 uppercase tracking-widest">Daraz</span>
+                <span class="text-2xl font-serif text-gray-300 uppercase tracking-widest">Grameenphone</span>
+                <span class="text-2xl font-serif text-gray-300 uppercase tracking-widest">Standard Chartered</span>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 md:px-20 bg-heritage-charcoal">
+            <div class="max-w-4xl mx-auto bg-heritage-maroon p-12 rounded-[50px] shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-heritage-gold opacity-10 rounded-full -mr-32 -mt-32"></div>
+                <h3 class="text-3xl font-serif mb-8 text-center">Event Impact Estimator</h3>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400">Target Audience Reach</label>
+                        <input type="number" id="reach" placeholder="e.g. 500" class="w-full bg-transparent border-b border-white/20 py-4 focus:border-heritage-gold outline-none">
+                        
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400">Interaction Depth</label>
+                        <select id="depth" class="w-full bg-transparent border-b border-white/20 py-4 focus:border-heritage-gold outline-none">
+                            <option value="1">Brand Awareness Only</option>
+                            <option value="2.5">Lead Generation</option>
+                            <option value="4">Direct Product Sales</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col justify-center items-center">
+                        <p class="text-sm text-gray-300 mb-2">Recommended Tech Budget</p>
+                        <h4 class="text-5xl font-serif text-heritage-gold">৳ <span id="recBudget">0</span></h4>
+                        <button class="mt-8 bg-white text-heritage-charcoal px-8 py-3 rounded-full text-sm font-bold">Request Full Deck</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="py-32 px-6 md:px-20 bg-white text-heritage-charcoal">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-serif">Initiate the Brief</h2>
+                    <p class="text-gray-500 mt-2">Let our executive team handle the details.</p>
+                </div>
+                <form id="corpForm" class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <input type="text" placeholder="Organization" required class="border-b-2 border-gray-100 py-4 w-full focus:border-heritage-maroon outline-none">
+                        <input type="text" placeholder="Designation" required class="border-b-2 border-gray-100 py-4 w-full focus:border-heritage-maroon outline-none">
+                    </div>
+                    <select required class="border-b-2 border-gray-100 py-4 w-full focus:border-heritage-maroon outline-none bg-transparent">
+                        <option value="">Event Objective</option>
+                        <option>Annual General Meeting (AGM)</option>
+                        <option>Product Launch</option>
+                        <option>Press Conference</option>
+                        <option>Employee Engagement Gala</option>
+                    </select>
+                    <textarea placeholder="Specific Technical Requirements (LED, AV, Security...)" class="border-b-2 border-gray-100 py-4 w-full focus:border-heritage-maroon outline-none h-32"></textarea>
+                    <button type="submit" class="w-full bg-heritage-charcoal text-white py-5 rounded-full font-bold hover:bg-heritage-maroon transition shadow-xl uppercase tracking-widest">Submit for Review</button>
+                    <p id="corpStatus" class="hidden text-center text-green-600 font-bold mt-4 italic">Request received. An account manager will contact you within 60 minutes.</p>
+                </form>
+            </div>
+        </section>
+
+        <footer class="bg-black text-gray-500 py-20 px-6 md:px-20">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="font-serif text-3xl text-white mb-6">Utsab<span class="text-heritage-gold">Canvas</span></h3>
+                    <p class="text-sm">Dhaka's premier executive event architecture firm.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Verticals</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="corporate.html" class="hover:text-heritage-gold transition">Banking & Finance</a></li>
+                        <li><a href="corporate.html" class="hover:text-heritage-gold transition">FMCG Summits</a></li>
+                        <li><a href="corporate.html" class="hover:text-heritage-gold transition">Tech Launchpad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="about.html" class="hover:text-heritage-gold transition">The Firm</a></li>
+                        <li><a href="gallery.html" class="hover:text-heritage-gold transition">Case Studies</a></li>
+                        <li><a href="contact.html" class="hover:text-heritage-gold transition">Inquiry</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">HQ</h4>
+                    <p class="text-sm">Gulshan-2, Dhaka, Bangladesh</p>
+                    <p class="text-sm text-heritage-gold">corporate@utsabcanvas.com.bd</p>
+                </div>
+            </div>
+            <div class="mt-20 pt-8 border-t border-white/5 text-center text-[10px] uppercase tracking-widest">
+                &copy; 2026 Utsab Canvas Corporate Division. All rights reserved.
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Menu Controls
+        const menuTrigger = document.getElementById('menuTrigger');
+        const closeMenu = document.getElementById('closeMenu');
+        const fullMenu = document.getElementById('fullMenu');
+        menuTrigger.addEventListener('click', () => fullMenu.classList.remove('translate-x-full'));
+        closeMenu.addEventListener('click', () => fullMenu.classList.add('translate-x-full'));
+
+        // Protocol Item Interaction
+        document.querySelectorAll('.protocol-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const desc = item.querySelector('p');
+                desc.classList.toggle('hidden');
+                item.classList.toggle('bg-white');
+                item.classList.toggle('p-6');
+                item.classList.toggle('rounded-2xl');
+            });
+        });
+
+        // Tech Stack Selector Logic
+        const techData = {
+            led: { img: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=1000", desc: "High-definition P2 LED backdrops for cinematic branding." },
+            audio: { img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1000", desc: "Line Array sound systems ensuring crystal clarity for every delegate." },
+            hybrid: { img: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?q=80&w=1000", desc: "Seamless hybrid meeting hubs with multi-camera live switching." }
+        };
+
+        document.querySelectorAll('.tech-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const view = btn.dataset.view;
+                document.getElementById('techImg').src = techData[view].img;
+                document.getElementById('techDesc').innerText = techData[view].desc;
+                document.querySelectorAll('.tech-btn').forEach(b => b.classList.remove('bg-heritage-gold', 'text-white'));
+                btn.classList.add('bg-heritage-gold', 'text-white');
+            });
+        });
+
+        // ROI Calculator Logic
+        const reachInput = document.getElementById('reach');
+        const depthSelect = document.getElementById('depth');
+        const recBudget = document.getElementById('recBudget');
+
+        function updateROI() {
+            const reach = reachInput.value || 0;
+            const depth = depthSelect.value;
+            const total = (reach * 500) * depth;
+            recBudget.innerText = Math.round(total).toLocaleString();
+        }
+        reachInput.addEventListener('input', updateROI);
+        depthSelect.addEventListener('change', updateROI);
+
+        // Form Submission
+        document.getElementById('corpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('corpStatus').classList.remove('hidden');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weddings | Utsab Canvas - Signature Bangladeshi Traditions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"DM Serif Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        heritage: {
+                            gold: '#C5A059',
+                            maroon: '#4A0E0E',
+                            cream: '#FFF9F0',
+                            charcoal: '#1A1A1A',
+                            olive: '#3D4021'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .vertical-text { writing-mode: vertical-rl; text-orientation: mixed; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .parallax-bg { background-attachment: fixed; background-position: center; background-size: cover; }
+    </style>
+</head>
+<body class="bg-heritage-cream text-heritage-charcoal font-sans selection:bg-heritage-gold selection:text-white">
+
+    <nav class="fixed left-0 top-0 h-screen w-20 md:w-24 border-r border-heritage-gold/20 flex flex-col justify-between items-center py-10 z-50 bg-heritage-cream">
+        <a href="index.html" class="text-2xl font-serif text-heritage-maroon rotate-180 vertical-text tracking-tighter">UTSAB <span class="text-heritage-gold">CANVAS</span></a>
+        <div class="flex flex-col gap-8 items-center">
+            <button id="menuTrigger" class="group flex flex-col gap-2 p-4">
+                <span class="w-8 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+                <span class="w-5 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+                <span class="w-8 h-0.5 bg-heritage-charcoal group-hover:bg-heritage-gold transition"></span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-4">
+            <a href="#" class="text-heritage-maroon hover:text-heritage-gold transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="text-heritage-maroon hover:text-heritage-gold transition"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </nav>
+
+    <div id="fullMenu" class="fixed inset-0 bg-heritage-maroon z-[60] transform translate-x-full transition-transform duration-700 ease-in-out flex">
+        <div class="w-24 border-r border-white/10 hidden md:block"></div>
+        <div class="flex-1 flex flex-col justify-center px-12 md:px-24 relative">
+            <button id="closeMenu" class="absolute top-10 right-10 text-white text-4xl">&times;</button>
+            <ul class="space-y-6">
+                <li><a href="index.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">The Entrance</a></li>
+                <li><a href="weddings.html" class="text-5xl md:text-7xl font-serif text-heritage-gold transition">Weddings</a></li>
+                <li><a href="corporate.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Corporate</a></li>
+                <li><a href="services.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">The Craft</a></li>
+                <li><a href="pricing.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Investment</a></li>
+                <li><a href="gallery.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Gallery</a></li>
+                <li><a href="about.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">About Us</a></li>
+                <li><a href="contact.html" class="text-5xl md:text-7xl font-serif text-white hover:text-heritage-gold transition">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="ml-20 md:ml-24">
+        
+        <section class="min-h-[70vh] flex flex-col justify-center px-6 md:px-20 bg-white">
+            <div class="max-w-4xl">
+                <span class="text-heritage-gold font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Section I: The Heritage Collection</span>
+                <h1 class="text-5xl md:text-8xl font-serif mb-8 text-heritage-maroon">Beyond the <br> <span class="italic">Kabin Nama</span>.</h1>
+                <p class="text-xl text-gray-600 leading-relaxed max-w-2xl">
+                    We don't just organize weddings; we curate family legacies. In Bangladesh, a wedding is a multi-day symphony of color, emotion, and food. We ensure every note is perfect.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-24 bg-heritage-maroon text-white overflow-hidden">
+            <div class="px-6 md:px-20 mb-12">
+                <h2 class="text-4xl font-serif">The Wedding Symphony</h2>
+                <p class="text-gray-400">Swipe to see how we manage each milestone.</p>
+            </div>
+            <div class="flex gap-8 overflow-x-auto px-6 md:px-20 hide-scroll pb-10" style="scroll-snap-type: x mandatory;">
+                <div class="min-w-[300px] md:min-w-[450px] space-y-6" style="scroll-snap-align: start;">
+                    <div class="h-[400px] rounded-t-full overflow-hidden border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=600" class="w-full h-full object-cover">
+                    </div>
+                    <div class="pr-8">
+                        <h3 class="text-2xl font-serif text-heritage-gold">01. Pan-Chini / Engagement</h3>
+                        <p class="text-sm text-gray-300">Intimate, elegant, and focused on the union of two families. We handle the traditional sweets and floral exchange setup.</p>
+                    </div>
+                </div>
+                <div class="min-w-[300px] md:min-w-[450px] space-y-6" style="scroll-snap-align: start;">
+                    <div class="h-[400px] rounded-t-full overflow-hidden border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1595981267035-21045a62017d?q=80&w=600" class="w-full h-full object-cover">
+                    </div>
+                    <div class="pr-8">
+                        <h3 class="text-2xl font-serif text-heritage-gold">02. Gaye Holud</h3>
+                        <p class="text-sm text-gray-300">Explosion of yellow and marigolds. From the *Dala* arrangement to the sound system for the late-night dance practice.</p>
+                    </div>
+                </div>
+                <div class="min-w-[300px] md:min-w-[450px] space-y-6" style="scroll-snap-align: start;">
+                    <div class="h-[400px] rounded-t-full overflow-hidden border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=600" class="w-full h-full object-cover">
+                    </div>
+                    <div class="pr-8">
+                        <h3 class="text-2xl font-serif text-heritage-gold">03. The Grand Biye</h3>
+                        <p class="text-sm text-gray-300">The royal entrance, the *Gate Dhora* logistics, and ensuring the Kacchi is served to 1500+ guests simultaneously.</p>
+                    </div>
+                </div>
+                <div class="min-w-[300px] md:min-w-[450px] space-y-6" style="scroll-snap-align: start;">
+                    <div class="h-[400px] rounded-t-full overflow-hidden border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600" class="w-full h-full object-cover">
+                    </div>
+                    <div class="pr-8">
+                        <h3 class="text-2xl font-serif text-heritage-gold">04. The Walima</h3>
+                        <p class="text-sm text-gray-300">Sophisticated, floral-heavy, and grand. A graceful conclusion to the festivities with focus on reception hospitality.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1">
+                <h2 class="text-4xl font-serif mb-6 italic text-heritage-maroon">The Kacchi Protocol.</h2>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    In a Bangladeshi wedding, the food is the true guest of honor. We work exclusively with "Master Baburchis" and premium caterers to ensure the spice levels, the meat tenderness, and the aroma meet the high standards of a Dhaka wedding.
+                </p>
+                <ul class="space-y-4 font-bold text-sm">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-utensils text-heritage-gold"></i> Live Borhani & Jorda Stations</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-heritage-gold"></i> Strict Hygiene & Temperature Control</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-users text-heritage-gold"></i> Trained Waitstaff for VIP Service</li>
+                </ul>
+            </div>
+            <div class="order-1 md:order-2 relative">
+                <img src="https://images.unsplash.com/photo-1633383718081-22ac93e3dbf1?q=80&w=800" class="rounded-[40px] shadow-2xl" alt="Catering">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-heritage-gold rounded-full flex items-center justify-center p-6 text-center text-white font-serif leading-tight">
+                    Pure Bashmati Only
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-heritage-charcoal text-white">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-serif mb-4">Aesthetic Blueprints</h2>
+                <p class="text-gray-400">Choose a theme that resonates with your family's style.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="md:row-span-2 group relative overflow-hidden rounded-3xl">
+                    <img src="https://images.unsplash.com/photo-1544480617-312953258832?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-heritage-gold/80 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-10">
+                        <h4 class="text-3xl font-serif text-heritage-maroon">Mughal Royalty</h4>
+                        <p class="text-sm mt-2 text-heritage-maroon font-bold">Deep reds, golds, and heavy drapery.</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl h-64">
+                    <img src="https://images.unsplash.com/photo-1522413423274-9d67665837a1?q=80&w=600" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <h4 class="text-xl font-serif">Minimalist Pastel</h4>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl h-64">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <h4 class="text-xl font-serif">Enchanted Forest</h4>
+                    </div>
+                </div>
+                <div class="md:col-span-2 group relative overflow-hidden rounded-3xl h-80">
+                    <img src="https://images.unsplash.com/photo-1510076857177-7470076d4098?q=80&w=1000" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent p-10 flex flex-col justify-end">
+                        <h4 class="text-3xl font-serif">Fusion Contemporary</h4>
+                        <p class="text-gray-300">LED installations paired with traditional craftsmanship.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-white">
+            <div class="max-w-4xl mx-auto border-2 border-heritage-gold/20 p-8 md:p-16 rounded-[40px]">
+                <h3 class="text-3xl font-serif text-center mb-10">Wedding Style Matcher</h3>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <p class="text-gray-500 font-bold uppercase text-xs">I want my wedding to feel...</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="style-opt border border-gray-200 px-6 py-2 rounded-full hover:border-heritage-gold hover:bg-heritage-gold/10 transition" data-style="royal">Traditional & Grand</button>
+                            <button class="style-opt border border-gray-200 px-6 py-2 rounded-full hover:border-heritage-gold hover:bg-heritage-gold/10 transition" data-style="modern">Sleek & Modern</button>
+                            <button class="style-opt border border-gray-200 px-6 py-2 rounded-full hover:border-heritage-gold hover:bg-heritage-gold/10 transition" data-style="intimate">Intimate & Cozy</button>
+                            <button class="style-opt border border-gray-200 px-6 py-2 rounded-full hover:border-heritage-gold hover:bg-heritage-gold/10 transition" data-style="fusion">Unique & Creative</button>
+                        </div>
+                    </div>
+                    <div id="styleResult" class="bg-heritage-cream p-8 rounded-2xl flex flex-col justify-center items-center text-center">
+                        <i class="fa-solid fa-wand-magic-sparkles text-4xl text-heritage-gold mb-4"></i>
+                        <p class="text-sm text-gray-500 italic">Select a style to see our recommendation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-heritage-maroon text-white relative">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-4xl font-serif mb-12 text-center">Venue Insider Guide</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="flex gap-6 items-start">
+                        <span class="text-4xl font-serif text-heritage-gold">01</span>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">ICCB & Grand Venues</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Best for 1500+ guests. We handle the complex security, large-scale decor, and technical acoustics required for these massive halls.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start">
+                        <span class="text-4xl font-serif text-heritage-gold">02</span>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Five-Star Hotels</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Perfect for Walimas. We coordinate directly with Radisson, Westin, or InterContinental for menu adjustments and specialized floral setups.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start">
+                        <span class="text-4xl font-serif text-heritage-gold">03</span>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Private Farmhouses</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Ideal for Purbachal Holuds. We bring in power backups, outdoor lighting, and mobile restroom luxury facilities.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start">
+                        <span class="text-4xl font-serif text-heritage-gold">04</span>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Traditional Community Centers</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">We transform local halls into luxury spaces with custom wall panelling and overhead floral ceiling installations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl font-serif mb-12 text-center">Wedding Logistics FAQ</h2>
+                <div class="space-y-4">
+                    <div class="border-b border-gray-200">
+                        <button class="accordion-btn w-full py-6 flex justify-between items-center text-left font-bold text-heritage-maroon">
+                            Can you manage multiple venues in one day?
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="accordion-content hidden pb-6 text-gray-500 text-sm">
+                            Absolutely. For multi-venue days (e.g., Nikah at a Mosque and Reception at a Hotel), we assign two separate field teams led by a central coordinator.
+                        </div>
+                    </div>
+                    <div class="border-b border-gray-200">
+                        <button class="accordion-btn w-full py-6 flex justify-between items-center text-left font-bold text-heritage-maroon">
+                            Do you provide photography & cinematography?
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="accordion-content hidden pb-6 text-gray-500 text-sm">
+                            We have exclusive tie-ups with Dhaka's top wedding studios. If you book through us, we ensure the decor lighting is optimized specifically for their camera sensors.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20">
+            <div class="bg-heritage-gold text-white p-12 md:p-20 rounded-[60px] text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-white/10 blur-3xl rounded-full transform -translate-x-1/2 -translate-y-1/2"></div>
+                <h2 class="text-4xl md:text-6xl font-serif mb-6 relative z-10">Start Your Forever <br> with Us.</h2>
+                <p class="mb-10 text-heritage-maroon font-bold relative z-10">Only 4 slots left for the 2026 Winter Wedding Season.</p>
+                <a href="contact.html" class="bg-heritage-maroon text-white px-12 py-5 rounded-full inline-block hover:scale-105 transition relative z-10 shadow-2xl">Check Availability</a>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-20 bg-heritage-cream">
+            <div class="max-w-2xl mx-auto">
+                <h3 class="text-3xl font-serif text-center mb-12">Get a Personalized Wedding Proposal</h3>
+                <form id="weddingForm" class="grid grid-cols-1 gap-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Bride/Groom Name" required class="border-b border-gray-300 py-3 bg-transparent focus:outline-none focus:border-heritage-gold">
+                        <input type="date" required class="border-b border-gray-300 py-3 bg-transparent focus:outline-none focus:border-heritage-gold">
+                    </div>
+                    <select class="border-b border-gray-300 py-3 bg-transparent focus:outline-none focus:border-heritage-gold">
+                        <option>Expected Guest Count</option>
+                        <option>200 - 500</option>
+                        <option>500 - 1000</option>
+                        <option>1000+</option>
+                    </select>
+                    <textarea placeholder="Tell us about your dream theme (Mughal, Modern, etc.)" class="border-b border-gray-300 py-3 bg-transparent focus:outline-none focus:border-heritage-gold h-24"></textarea>
+                    <button type="submit" class="w-full bg-heritage-maroon text-white py-5 rounded-full font-bold">Request Brochure & Quote</button>
+                    <p id="formStatus" class="hidden text-green-700 font-bold text-center mt-4 italic">Congratulations! We've sent the lookbook to your email/phone.</p>
+                </form>
+            </div>
+        </section>
+
+        <footer class="bg-heritage-charcoal text-gray-400 py-20 px-6 md:px-20">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="font-serif text-3xl text-white mb-6">Utsab<span class="text-heritage-gold">Canvas</span></h3>
+                    <p class="text-sm">Exquisite events for Bangladesh's most discerning families.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">The Experiences</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="weddings.html" class="hover:text-heritage-gold transition">Signature Weddings</a></li>
+                        <li><a href="corporate.html" class="hover:text-heritage-gold transition">Corporate Assets</a></li>
+                        <li><a href="services.html" class="hover:text-heritage-gold transition">Decor & Curation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="about.html" class="hover:text-heritage-gold transition">Our Story</a></li>
+                        <li><a href="gallery.html" class="hover:text-heritage-gold transition">The Wall</a></li>
+                        <li><a href="contact.html" class="hover:text-heritage-gold transition">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em]">Studio</h4>
+                    <p class="text-sm mb-4">Level 4, Road 11, Banani, Dhaka</p>
+                    <p class="text-sm text-heritage-gold">+880 171 122 3344</p>
+                </div>
+            </div>
+            <div class="mt-20 pt-8 border-t border-white/5 text-center text-[10px] uppercase tracking-widest">
+                &copy; 2026 Utsab Canvas Ltd. | For the love of Traditions.
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Menu Controls
+        const menuTrigger = document.getElementById('menuTrigger');
+        const closeMenu = document.getElementById('closeMenu');
+        const fullMenu = document.getElementById('fullMenu');
+        menuTrigger.addEventListener('click', () => fullMenu.classList.remove('translate-x-full'));
+        closeMenu.addEventListener('click', () => fullMenu.classList.add('translate-x-full'));
+
+        // Style Matcher Logic
+        const styleResult = document.getElementById('styleResult');
+        const recommendations = {
+            royal: { title: "The Maharaja Suite", desc: "Heavy velvet, Mughal arches, and 2000+ guest management.", icon: "fa-chess-king" },
+            modern: { title: "Glass & Light", desc: "Transparent seating, LED screens, and minimalist white florals.", icon: "fa-lightbulb" },
+            intimate: { title: "Garden Secret", desc: "Fairy lights, cozy lounge seating, and artisan platter menus.", icon: "fa-leaf" },
+            fusion: { title: "Cultural Remix", desc: "Bengali rickshaw art meets industrial chic design.", icon: "fa-palette" }
+        };
+
+        document.querySelectorAll('.style-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const style = btn.dataset.style;
+                const data = recommendations[style];
+                styleResult.innerHTML = `
+                    <i class="fa-solid ${data.icon} text-5xl text-heritage-maroon mb-4"></i>
+                    <h4 class="text-xl font-serif text-heritage-maroon">${data.title}</h4>
+                    <p class="text-sm mt-2">${data.desc}</p>
+                    <a href="pricing.html" class="mt-4 text-xs font-bold underline">View Packages</a>
+                `;
+            });
+        });
+
+        // Accordion
+        document.querySelectorAll('.accordion-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                content.classList.toggle('hidden');
+                btn.querySelector('i').classList.toggle('fa-plus');
+                btn.querySelector('i').classList.toggle('fa-minus');
+            });
+        });
+
+        // Form Submission
+        document.getElementById('weddingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('formStatus').classList.remove('hidden');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
